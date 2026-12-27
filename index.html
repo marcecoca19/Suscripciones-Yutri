@@ -111,6 +111,7 @@ tr.row-orange:hover td{background:#f5e4c8}
     <span id="sync-status" style="font-size:11px;font-weight:400;background:rgba(255,255,255,.18);padding:3px 9px;border-radius:20px;margin-left:8px;vertical-align:middle">🟡 Conectando...</span>
   </h1>
   <div class="topnav-actions">
+    <button class="btn" style="color:#fff;border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.15)" onclick="verBackups()">🕐 Copias de seguridad</button>
     <button class="btn" style="color:#fff;border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.15)" onclick="exportCSV()">⬇ Exportar CSV</button>
     <button class="btn btn-green" style="background:#fff;color:#1D9E75;border-color:#fff" onclick="abrirNuevo()">+ Nueva suscripción</button>
   </div>
@@ -271,93 +272,30 @@ tr.row-orange:hover td{background:#f5e4c8}
 <script>
 var HIST_PAGOS_DATA = [{"nombre": "Mariana Prette", "fecha": "2026-01-01", "codigo": "", "monto": 980000.0}, {"nombre": "Raquel Vera", "fecha": "2026-02-01", "codigo": "M", "monto": 2000000.0}, {"nombre": "Carmen Baez", "fecha": "2026-03-01", "codigo": "S", "monto": 520000.0}, {"nombre": "Juan Manuel", "fecha": "2026-04-04", "codigo": "", "monto": 2120000.0}, {"nombre": "Mario Cortese", "fecha": "2026-05-02", "codigo": "", "monto": 3760000.0}, {"nombre": "Nancy Cardozo", "fecha": "2026-06-01", "codigo": "", "monto": 2000000.0}, {"nombre": "Ivan Bracho", "fecha": "2026-01-02", "codigo": "", "monto": 1920000.0}, {"nombre": "Julio Sardi", "fecha": "2026-02-01", "codigo": "M", "monto": 2000000.0}, {"nombre": "Felipe Garcia", "fecha": "2026-03-02", "codigo": "M", "monto": 2000000.0}, {"nombre": "Silvia crespo", "fecha": "2026-04-04", "codigo": "", "monto": 2000000.0}, {"nombre": "Nancy Cardozo", "fecha": "2026-05-02", "codigo": "", "monto": 2000000.0}, {"nombre": "Leticia Ojeda", "fecha": "2026-06-02", "codigo": "", "monto": 2000000.0}, {"nombre": "Delcy Morales", "fecha": "2026-01-03", "codigo": "", "monto": 1760000.0}, {"nombre": "Eloisa Aguiar", "fecha": "2026-02-01", "codigo": "S", "monto": 555000.0}, {"nombre": "Chamuel", "fecha": "2026-03-02", "codigo": "", "monto": 950000.0}, {"nombre": "Agencia Int", "fecha": "2026-04-04", "codigo": "", "monto": 2000000.0}, {"nombre": "Carmiña Bernal", "fecha": "2026-05-03", "codigo": "", "monto": 305000.0}, {"nombre": "Belen", "fecha": "2026-06-02", "codigo": "", "monto": 550000.0}, {"nombre": "Eloisa Aguilar", "fecha": "2026-01-04", "codigo": "", "monto": 2140000.0}, {"nombre": "Patricia Machuca", "fecha": "2026-02-01", "codigo": "M", "monto": 2120000.0}, {"nombre": "Juan Lezcano", "fecha": "2026-03-03", "codigo": "", "monto": 210000.0}, {"nombre": "Nancy Cardozo", "fecha": "2026-04-05", "codigo": "", "monto": 2000000.0}, {"nombre": "Ignacio Dobronich", "fecha": "2026-05-04", "codigo": "", "monto": 32000.0}, {"nombre": "Federico Von", "fecha": "2026-06-02", "codigo": "", "monto": 520000.0}, {"nombre": "Leticia Ojeda", "fecha": "2026-01-04", "codigo": "", "monto": 2000000.0}, {"nombre": "Leticia Ojea", "fecha": "2026-02-01", "codigo": "M", "monto": 2000000.0}, {"nombre": "Sasky Figur", "fecha": "2026-03-03", "codigo": "2S", "monto": 836000.0}, {"nombre": "Patricia Machuca", "fecha": "2026-04-08", "codigo": "", "monto": 2000000.0}, {"nombre": "Ruben Gonzalez", "fecha": "2026-05-05", "codigo": "", "monto": 2000000.0}, {"nombre": "Patricia Macucha", "fecha": "2026-06-03", "codigo": "", "monto": 2000000.0}, {"nombre": "Silvana Bitar", "fecha": "2026-01-04", "codigo": "", "monto": 1760000.0}, {"nombre": "Juan Manuel", "fecha": "2026-02-01", "codigo": "M", "monto": 2120000.0}, {"nombre": "Nancy Cardozo", "fecha": "2026-03-04", "codigo": "M", "monto": 2000000.0}, {"nombre": "Belen", "fecha": "2026-04-09", "codigo": "", "monto": 550000.0}, {"nombre": "Rocio Notario", "fecha": "2026-05-05", "codigo": "", "monto": 440000.0}, {"nombre": "Ivan Cortese", "fecha": "2026-06-04", "codigo": "", "monto": 3760000.0}, {"nombre": "Julio Sardi", "fecha": "2026-01-04", "codigo": "", "monto": 1120000.0}, {"nombre": "Juan Ardissone", "fecha": "2026-02-01", "codigo": "P", "monto": 226000.0}, {"nombre": "Ale Elias", "fecha": "2026-03-04", "codigo": "M", "monto": 2000000.0}, {"nombre": "Chamu", "fecha": "2026-04-10", "codigo": "", "monto": 250000.0}, {"nombre": "Patricia Machuca", "fecha": "2026-05-06", "codigo": "", "monto": 2000000.0}, {"nombre": "Carmiña Bernal", "fecha": "2026-06-04", "codigo": "", "monto": 1500000.0}, {"nombre": "Nancy Cardozo", "fecha": "2026-01-04", "codigo": "", "monto": 1760000.0}, {"nombre": "Nancy Cardozo", "fecha": "2026-02-03", "codigo": "M", "monto": 2000000.0}, {"nombre": "Analia Delgado", "fecha": "2026-03-04", "codigo": "2M", "monto": 3760955.0}, {"nombre": "Ignaco Dobronic", "fecha": "2026-04-10", "codigo": "", "monto": 3760000.0}, {"nombre": "Agro veterinaria", "fecha": "2026-05-07", "codigo": "", "monto": 1254000.0}, {"nombre": "Selma Delgado", "fecha": "2026-06-07", "codigo": "", "monto": 560000.0}, {"nombre": "Felipe Garcia", "fecha": "2026-01-04", "codigo": "", "monto": 1760000.0}, {"nombre": "Rene Lopez", "fecha": "2026-02-03", "codigo": "M", "monto": 2000000.0}, {"nombre": "Roma Gonzalez", "fecha": "2026-03-05", "codigo": "M", "monto": 2000000.0}, {"nombre": "Belen", "fecha": "2026-04-14", "codigo": "", "monto": 550000.0}, {"nombre": "Guillermo Escobar", "fecha": "2026-05-07", "codigo": "", "monto": 210000.0}, {"nombre": "Ana Miranda", "fecha": "2026-01-04", "codigo": "", "monto": 460000.0}, {"nombre": "Analia Delgado", "fecha": "2026-02-05", "codigo": "M", "monto": 1960091.0}, {"nombre": "Juan Manuel", "fecha": "2026-03-05", "codigo": "M", "monto": 2120000.0}, {"nombre": "Analia Delgado", "fecha": "2026-04-15", "codigo": "", "monto": 2066000.0}, {"nombre": "Carmiña Bernal", "fecha": "2026-05-10", "codigo": "", "monto": 325000.0}, {"nombre": "Belen Fretes", "fecha": "2026-01-04", "codigo": "", "monto": 220000.0}, {"nombre": "Pablo Jara", "fecha": "2026-02-04", "codigo": "S", "monto": 560000.0}, {"nombre": "Silvana Bittar", "fecha": "2026-03-08", "codigo": "S", "monto": 520000.0}, {"nombre": "Agre Veterinaria", "fecha": "2026-04-15", "codigo": "", "monto": 1254000.0}, {"nombre": "Chamu", "fecha": "2026-05-10", "codigo": "", "monto": 128000.0}, {"nombre": "Maria Begottini", "fecha": "2026-01-05", "codigo": "", "monto": 2120000.0}, {"nombre": "Roma Gonzalez", "fecha": "2026-02-08", "codigo": "M", "monto": 2000000.0}, {"nombre": "Carmina Bernal", "fecha": "2026-03-08", "codigo": "S", "monto": 520000.0}, {"nombre": "Carmiña Bernal", "fecha": "2026-04-18", "codigo": "", "monto": 520000.0}, {"nombre": "Guillermo Escobar", "fecha": "2026-05-11", "codigo": "", "monto": 325000.0}, {"nombre": "Maira Ibarra", "fecha": "2026-01-06", "codigo": "", "monto": 210000.0}, {"nombre": "Juan Ardissone", "fecha": "2026-02-08", "codigo": "P", "monto": 416000.0}, {"nombre": "Patricia Machuca", "fecha": "2026-03-09", "codigo": "M", "monto": 2000000.0}, {"nombre": "Veronica Heliborn", "fecha": "2026-04-20", "codigo": "", "monto": 2000000.0}, {"nombre": "Cristian Bosch", "fecha": "2026-05-11", "codigo": "", "monto": 188000.0}, {"nombre": "Paloma Ferreira", "fecha": "2026-01-06", "codigo": "", "monto": 210000.0}, {"nombre": "Pamela Servin", "fecha": "2026-02-08", "codigo": "S", "monto": 520000.0}, {"nombre": "Belen Ardissone", "fecha": "2026-03-10", "codigo": "S", "monto": 550000.0}, {"nombre": "Marina Gomez", "fecha": "2026-04-21", "codigo": "", "monto": 210000.0}, {"nombre": "Ferdeico Von", "fecha": "2026-05-12", "codigo": "", "monto": 210000.0}, {"nombre": "Giovanna Frescura", "fecha": "2026-01-06", "codigo": "", "monto": 210000.0}, {"nombre": "Giovanna Perinetto", "fecha": "2026-02-09", "codigo": "S", "monto": 1144000.0}, {"nombre": "Agro veterinaria", "fecha": "2026-04-13", "codigo": "", "monto": 1010000.0}, {"nombre": "Agro Veterinaria", "fecha": "2026-04-21", "codigo": "", "monto": 1254000.0}, {"nombre": "Ignacio Dobronich", "fecha": "2026-05-17", "codigo": "", "monto": 3680000.0}, {"nombre": "Mario Cortese", "fecha": "2026-01-10", "codigo": "", "monto": 980000.0}, {"nombre": "Carmina Bernal", "fecha": "2026-02-10", "codigo": "S", "monto": 520000.0}, {"nombre": "Chamel", "fecha": "2026-04-13", "codigo": "", "monto": 190000.0}, {"nombre": "Belen", "fecha": "2026-04-22", "codigo": "", "monto": 590000.0}, {"nombre": "Veronica Helibron", "fecha": "2026-05-17", "codigo": "", "monto": 2000000.0}, {"nombre": "Tania Flores", "fecha": "2026-01-10", "codigo": "", "monto": 2120000.0}, {"nombre": "Maria Vazquez", "fecha": "2026-02-10", "codigo": "P", "monto": 220000.0}, {"nombre": "Chamuel", "fecha": "2026-03-16", "codigo": "", "monto": 240000.0}, {"nombre": "Maria Lenir", "fecha": "2026-04-22", "codigo": "", "monto": 230000.0}, {"nombre": "Sophie Lopez", "fecha": "2026-05-19", "codigo": "", "monto": 485000.0}, {"nombre": "Agencia Internacional", "fecha": "2026-01-11", "codigo": "", "monto": 2000000.0}, {"nombre": "Graciela Lobera", "fecha": "2026-02-14", "codigo": "S", "monto": 612000.0}, {"nombre": "Joyce Vazquez", "fecha": "2026-03-16", "codigo": "", "monto": 3760000.0}, {"nombre": "Marina Gomez", "fecha": "2026-04-23", "codigo": "", "monto": 2000000.0}, {"nombre": "Silvia Crespo", "fecha": "2026-05-20", "codigo": "", "monto": 1630000.0}, {"nombre": "Camila Tereuel", "fecha": "2026-01-11", "codigo": "", "monto": 520000.0}, {"nombre": "Pamela Servin", "fecha": "2026-02-15", "codigo": "S", "monto": 520000.0}, {"nombre": "Estela Nuñez", "fecha": "2026-03-17", "codigo": "", "monto": 236000.0}, {"nombre": "Carmiña Bernal", "fecha": "2026-04-25", "codigo": "", "monto": 520000.0}, {"nombre": "Ximena Acosta", "fecha": "2026-05-20", "codigo": "", "monto": 210000.0}, {"nombre": "Sasky Figur", "fecha": "2026-01-11", "codigo": "", "monto": 2000000.0}, {"nombre": "Paloma Ferreira", "fecha": "2026-02-15", "codigo": "M", "monto": 2000000.0}, {"nombre": "Carmiña Bernal", "fecha": "2026-03-18", "codigo": "", "monto": 520000.0}, {"nombre": "Eloisa Aguilar", "fecha": "2026-04-26", "codigo": "", "monto": 2140000.0}, {"nombre": "Federico Von", "fecha": "2026-05-22", "codigo": "", "monto": 325000.0}, {"nombre": "Ivan Rojas", "fecha": "2026-01-11", "codigo": "", "monto": 2300000.0}, {"nombre": "Silvana Bittar", "fecha": "2026-02-15", "codigo": "S", "monto": 520000.0}, {"nombre": "Chamu", "fecha": "2026-03-19", "codigo": "", "monto": 270000.0}, {"nombre": "Leticia Ojeda", "fecha": "2026-04-27", "codigo": "", "monto": 2000000.0}, {"nombre": "Eloisa Aguilar", "fecha": "2026-05-24", "codigo": "", "monto": 2140000.0}, {"nombre": "Paloma Ferreira", "fecha": "2026-01-11", "codigo": "", "monto": 2000000.0}, {"nombre": "Pablo Jara", "fecha": "2026-02-16", "codigo": "S", "monto": 560000.0}, {"nombre": "Agro veterinaria", "fecha": "2026-03-20", "codigo": "", "monto": 1194000.0}, {"nombre": "Rocio Notario", "fecha": "2026-04-27", "codigo": "", "monto": 180000.0}, {"nombre": "Chamu", "fecha": "2026-05-25", "codigo": "", "monto": 800000.0}, {"nombre": "Adrian Benitez", "fecha": "2026-01-11", "codigo": "", "monto": 560000.0}, {"nombre": "Ignacio Dobornich", "fecha": "2026-02-16", "codigo": "MX2", "monto": 3760000.0}, {"nombre": "Silvia Crespo", "fecha": "2026-03-21", "codigo": "", "monto": 210000.0}, {"nombre": "Paloma Ferreira", "fecha": "2026-04-27", "codigo": "", "monto": 2000000.0}, {"nombre": "Belen", "fecha": "2026-05-25", "codigo": "", "monto": 550000.0}, {"nombre": "Silvano Machuca", "fecha": "2026-01-11", "codigo": "", "monto": 642000.0}, {"nombre": "Alejandro Elias", "fecha": "2026-02-16", "codigo": "P", "monto": 210000.0}, {"nombre": "Guillermo Escobar", "fecha": "2026-03-21", "codigo": "", "monto": 440000.0}, {"nombre": "Lucia Filippi", "fecha": "2026-04-28", "codigo": "", "monto": 2000000.0}, {"nombre": "Lucia Filippi", "fecha": "2026-05-26", "codigo": "", "monto": 2000000.0}, {"nombre": "Lorena Ferreira", "fecha": "2026-01-12", "codigo": "", "monto": 520000.0}, {"nombre": "Agro Veterinaria", "fecha": "2026-02-18", "codigo": "", "monto": 1010000.0}, {"nombre": "Jorge Servin", "fecha": "2026-03-21", "codigo": "", "monto": 210000.0}, {"nombre": "Agro Veterinaria", "fecha": "2026-04-29", "codigo": "", "monto": 1254000.0}, {"nombre": "Carmiña Bernal", "fecha": "2026-05-28", "codigo": "", "monto": 520000.0}, {"nombre": "Agro Veterinaria", "fecha": "2026-01-12", "codigo": "", "monto": 520000.0}, {"nombre": "Denise Ester", "fecha": "2026-02-19", "codigo": "Muffins", "monto": 180000.0}, {"nombre": "Eloisa Aguilar", "fecha": "2026-03-22", "codigo": "", "monto": 2140000.0}, {"nombre": "Selma Delgado", "fecha": "2026-05-28", "codigo": "", "monto": 560000.0}, {"nombre": "Lucia Filippi", "fecha": "2026-01-14", "codigo": "", "monto": 2210000.0}, {"nombre": "Guiller Escobar", "fecha": "2026-02-19", "codigo": "", "monto": 210000.0}, {"nombre": "Gladys Riveros", "fecha": "2026-03-22", "codigo": "", "monto": 440000.0}, {"nombre": "Alfredo Encina", "fecha": "2026-01-17", "codigo": "", "monto": 560000.0}, {"nombre": "Eloisa Aguiar", "fecha": "2026-02-21", "codigo": "M", "monto": 2140000.0}, {"nombre": "Veronica Heliborn", "fecha": "2026-03-23", "codigo": "", "monto": 2000000.0}, {"nombre": "Julio Sardi", "fecha": "2026-01-17", "codigo": "", "monto": 520000.0}, {"nombre": "Carmina Bernal", "fecha": "2026-02-22", "codigo": "S", "monto": 520000.0}, {"nombre": "Sandra Florentin", "fecha": "2026-03-23", "codigo": "", "monto": 210000.0}, {"nombre": "Pablo Jara", "fecha": "2026-01-18", "codigo": "", "monto": 560000.0}, {"nombre": "Pamela Servin", "fecha": "2026-02-22", "codigo": "S", "monto": 520000.0}, {"nombre": "Silvia Crespo", "fecha": "2026-03-24", "codigo": "", "monto": 520000.0}, {"nombre": "Camila Tereuel", "fecha": "2026-01-18", "codigo": "", "monto": 520000.0}, {"nombre": "Veronica Heliborn", "fecha": "2026-02-22", "codigo": "M", "monto": 2000000.0}, {"nombre": "Paloma Ferreira", "fecha": "2026-03-24", "codigo": "", "monto": 2000000.0}, {"nombre": "Belen Fretes", "fecha": "2026-01-20", "codigo": "", "monto": 550000.0}, {"nombre": "Carmen Baez", "fecha": "2026-02-22", "codigo": "P", "monto": 210000.0}, {"nombre": "Lucia Filippi", "fecha": "2026-03-28", "codigo": "", "monto": 2000000.0}, {"nombre": "Carmen Baez", "fecha": "2026-01-21", "codigo": "", "monto": 210000.0}, {"nombre": "Felipe Garcia", "fecha": "2026-02-22", "codigo": "S", "monto": 520000.0}, {"nombre": "Chamu", "fecha": "2026-03-28", "codigo": "", "monto": 240000.0}, {"nombre": "Chiara Ardissone", "fecha": "2026-01-21", "codigo": "", "monto": 400000.0}, {"nombre": "Mariana Prette", "fecha": "2026-02-23", "codigo": "2M", "monto": 3760000.0}, {"nombre": "Mario Cortese", "fecha": "2026-03-28", "codigo": "", "monto": 3760000.0}, {"nombre": "Mariana Prette", "fecha": "2026-01-24", "codigo": "", "monto": 1880000.0}, {"nombre": "Lucia Filippi", "fecha": "2026-02-27", "codigo": "M", "monto": 2000000.0}, {"nombre": "Carmiña Bernal", "fecha": "2026-03-30", "codigo": "", "monto": 520000.0}, {"nombre": "Mario Cortese", "fecha": "2026-01-24", "codigo": "", "monto": 1880000.0}, {"nombre": "Delcy Morales", "fecha": "2026-02-27", "codigo": "S", "monto": 520000.0}, {"nombre": "Juan Ardissone", "fecha": "2026-01-25", "codigo": "", "monto": 226000.0}, {"nombre": "Pamela Servin", "fecha": "2026-02-27", "codigo": "M", "monto": 1120000.0}, {"nombre": "Julio Sardi", "fecha": "2026-01-25", "codigo": "", "monto": 520000.0}, {"nombre": "Leticia Ojeda", "fecha": "2026-02-28", "codigo": "M", "monto": 2000000.0}, {"nombre": "Lucia Greno", "fecha": "2026-01-25", "codigo": "", "monto": 520000.0}, {"nombre": "Veronica Helibron", "fecha": "2026-01-25", "codigo": "", "monto": 2000000.0}, {"nombre": "Andrea Centurion", "fecha": "2026-01-26", "codigo": "", "monto": 400000.0}, {"nombre": "Pablo Jara", "fecha": "2026-01-27", "codigo": "", "monto": 560000.0}, {"nombre": "Agre Veterinaria", "fecha": "2026-01-28", "codigo": "", "monto": 1194000.0}];
 // ─── DATA ───────────────────────────────────────────────────────────────
-var DEFAULT_CLIENTES = [
-  {id:'Y0001',nombre:'Matías Benítez Perrier',tel:'595984930124',horario:'06:00-06:30',dir:'Gomez 1051, entre Av. Colón y Narciso López',restr:[],obs:''},
-  {id:'Y0002',nombre:'Camila Araya',tel:'595992453777',horario:'09:00-10:00',dir:'Maestro Nicolino Pellegrini esquina, Asunción',restr:[],obs:''},
-  {id:'Y0003',nombre:'Andrii Kozhevin',tel:'595991375390',horario:'7:30-8:30',dir:'Fernando de la Mora 110328, Paraguay',restr:[],obs:''},
-  {id:'Y0004',nombre:'Oleksandra',tel:'595991375390',horario:'7:30-8:30',dir:'Fernando de la Mora 110328, Paraguay',restr:[],obs:''},
-  {id:'Y0005',nombre:'Verónica Heilborn',tel:'595961511967',horario:'7:00-8:00',dir:'Berlín 1165, e/ Juan Leon Mallorquín y Madrid',restr:[],obs:''},
-  {id:'Y0006',nombre:'Lucía Filippi',tel:'595981518955',horario:'8:00-9:00',dir:'Casa 380, Mburucuya, Prof. Roque Saldívar 380',restr:[],obs:''},
-  {id:'Y0007',nombre:'Ana Miranda',tel:'595981421270',horario:'8:00-9:00',dir:'Casa 380, Mburucuya, Prof. Roque Saldívar 380',restr:[],obs:''},
-  {id:'Y0008',nombre:'Sasky Figur',tel:'595981982535',horario:'8:00-9:00',dir:'Edificio Atrium, Guido Spano Esq, Asunción',restr:[],obs:''},
-  {id:'Y0009',nombre:'Raquel Vera',tel:'595976431818',horario:'9:30-10:30',dir:'Av. Dr. Felipe Molas López 958, Edificio Natania 85',restr:[],obs:'Entregar en recepción'},
-  {id:'Y0010',nombre:'Juan Manuel Fernández',tel:'595981555822',horario:'7:30-8:30',dir:'Edificio de los Patos Torre 2, Mburucuya',restr:['sin cerdo','sin queso','sin pollo'],obs:''},
-  {id:'Y0011',nombre:'Carolina de Bestard',tel:'595981502092',horario:'7:30-8:30',dir:'Río Apa 2074, Asunción',restr:[],obs:''},
-  {id:'Y0012',nombre:'Patricia Machuca',tel:'595982147472',horario:'7:30-8:30',dir:'Avda España esq Washigton - Karmar Inmoviliaria',restr:[],obs:''},
-  {id:'Y0013',nombre:'Mariana Prette Figari',tel:'595971180555',horario:'9:30-10:30',dir:'Amistad 829 casi Solano Lopez - Barrio Jara',restr:[],obs:'RECIBE DESDE EL 09/03 EN OTRA DIRECCION'},
-  {id:'Y0013/2',nombre:'Mario Cortese',tel:'595971180555',horario:'9:30-10:30',dir:'Amistad 829 casi Solano Lopez - Barrio Jara',restr:[],obs:''},
-  {id:'Y0014',nombre:'Iván Bracho',tel:'595994258105',horario:'07:00-08:00',dir:'Jose Ocampos Lanzoni 590 y 4 de Julio, San Cristobal',restr:[],obs:''},
-  {id:'Y0015',nombre:'Julio Sardi',tel:'595982883673',horario:'9:00-10:00',dir:'Tte. Manuel Cabello Molina 1434, Asunción',restr:[],obs:''},
-  {id:'Y0016',nombre:'Delcy Morales',tel:'595971274376',horario:'9:00-10:00',dir:'Mcal Lopez y Coronel Cazal - Cooperativa Comecipar',restr:[],obs:''},
-  {id:'Y0017',nombre:'Nancy Cardozo',tel:'595983857503',horario:'6:00-7:00',dir:'Edificio Infinity, Ave Santisima Trinidad',restr:[],obs:''},
-  {id:'Y0018',nombre:'Silvana Bittar',tel:'595981993309',horario:'08:30-09:30',dir:'Narciso R. Colmán 1844, Asunción',restr:[],obs:''},
-  {id:'Y0019',nombre:'Felipe García',tel:'595981957237',horario:'06:30-07:30',dir:'Bartolomé Coronel 1665, Asunción',restr:[],obs:'RECIBE MÁXIMO HASTA LAS 8AM'},
-  {id:'Y0020',nombre:'Mathieu Gaboriaud',tel:'595994311264',horario:'09:00-10:00',dir:'Edificio San Pedro III. San Martin E/ España y Austria',restr:[],obs:''},
-  {id:'Y0021',nombre:'Annaëlle',tel:'595994311264',horario:'09:00-10:00',dir:'Edificio San Pedro III. San Martin E/ España y Austria',restr:[],obs:''},
-  {id:'Y0022',nombre:'Eloisa Aguilar',tel:'595992923890',horario:'08:00-09:00',dir:'Guido Spano 3066, Asunción',restr:['sin cerdo','sin cebolla cruda'],obs:'RECIBE SOLO A PARTIR DE LAS 8AM'},
-  {id:'Y0023',nombre:'Leticia Ojeda',tel:'595981281108',horario:'07:00-08:00',dir:'Dr. Sosa y Pitiantuta',restr:[],obs:''},
-  {id:'Y0024',nombre:'Analía Delgado',tel:'595971749673',horario:'7:00-8:00',dir:'Incas 653, Asunción',restr:[],obs:''},
-  {id:'Y0025',nombre:'Federico Holler',tel:'595982609015',horario:'7:00-8:00',dir:'Incas 653, Asunción',restr:[],obs:''},
-  {id:'Y0026',nombre:'Joyce Vázquez',tel:'595973338633',horario:'06:00-07:00',dir:'Legion Civil Extranjera 822, Asunción',restr:[],obs:''},
-  {id:'Y0027',nombre:'Ignacio Dobronich',tel:'595981926773',horario:'06:00-07:00',dir:'Legion Civil Extranjera 822, Asunción',restr:[],obs:''},
-  {id:'Y0028',nombre:'Maria Alejandra Acevedo Jara',tel:'595981464787',horario:'8:00-9:00',dir:'Av. Gral. Bernardino Caballero 275, Asunción',restr:[],obs:''},
-  {id:'Y0029',nombre:'Rut Gallardo',tel:'595994398479',horario:'7:00-8:00',dir:'Edificio Provindus SA, Av. Dr. Eusebio Ayala 3747',restr:[],obs:''},
-  {id:'Y0030',nombre:'Fabián Domínguez',tel:'595971901134',horario:'7:30-8:30',dir:'Los Laureles, J. B. Rivarola Matto, Asunción',restr:[],obs:''},
-  {id:'Y0031',nombre:'Nathalie Michel',tel:'595971901134',horario:'7:30-8:30',dir:'Los Laureles, J. B. Rivarola Matto, Asunción',restr:[],obs:''},
-  {id:'Y0032',nombre:'Aldair González',tel:'595991979484',horario:'7:30-8:30',dir:'Tte. Morales entre Juan de Salazar, Asunción',restr:[],obs:''},
-  {id:'Y0033',nombre:'Juan José Ardissone',tel:'595981118138',horario:'08:00-09:00',dir:'Aurelio Gonzalez esq. A. Mallone - Quinta María Raquel',restr:[],obs:''},
-  {id:'Y0034',nombre:'Giovanna Frescura',tel:'595981162536',horario:'06:00-09:00',dir:'Hassler 1412 casi Charles de Gaulle, Dpto 4C',restr:[],obs:''},
-  {id:'Y0035',nombre:'Sofia Bergottini',tel:'595983374875',horario:'08:00-09:00',dir:'Gral. Díaz 426, entre Sauce y Boquerón, Luque',restr:[],obs:''},
-  {id:'Y0036',nombre:'Julia Cazafu',tel:'972310135',horario:'08:00-09:00',dir:'Caaguazo 1946 casi Taruma',restr:[],obs:''},
-  {id:'Y0037',nombre:'Leticia Ibarra',tel:'595971525286',horario:'08:30-09:30',dir:'Banco Sudameris. Cerro Cora casi Yegros',restr:[],obs:''},
-  {id:'Y0038',nombre:'Paloma Ferreira',tel:'595971101901',horario:'07:00-08:00',dir:'Edificio Fortaleza. Boggiani 6006 casi RI 3 Corrales',restr:[],obs:'NO RECIBIO COMIDA DEL 8/5'},
-  {id:'Y0039',nombre:'Tamara Flores',tel:'595986461236',horario:'09:00-10:00',dir:'Avda. Corrales casi Dora Gomez Bueno de Acuña, Luque',restr:[],obs:''},
-  {id:'Y0040',nombre:'Roma González',tel:'595983737302',horario:'07:00-08:00',dir:'Benjamin Constant E/Colón y Montevideo - Edificio Arasa 2',restr:[],obs:''},
-  {id:'Y0041',nombre:'Camila Teruel',tel:'595987450494',horario:'07:00-08:30',dir:'Edificio Voyant. Austria 1408, Asunción',restr:[],obs:''},
-  {id:'Y0042',nombre:'Iván Andrés Rojas',tel:'595971962055',horario:'08:00-09:00',dir:'Dirección nacional de Migraciones',restr:[],obs:''},
-  {id:'Y0043',nombre:'Lorena Aldama',tel:'595983988588',horario:'06:30-07:30',dir:'Rca de Siria 251 casi Tte Daponte',restr:[],obs:''},
-  {id:'Y0044',nombre:'Adrián Benítez',tel:'595975607250',horario:'08:00-09:00',dir:'Edificio Condominio Frida, Avda. Guido Boggiani 6631',restr:[],obs:''},
-  {id:'Y0045',nombre:'Giovanna Perinetto',tel:'595992440834',horario:'06:00-07:00',dir:'Rca. Dominicana n°1081 casi concordia',restr:[],obs:''},
-  {id:'Y0046',nombre:'Silvano Machuca',tel:'595983929173',horario:'09:00-10:00',dir:'Nivacle casi mburucuya sin numeración',restr:[],obs:''},
-  {id:'Y0047',nombre:'Alfredo Encina',tel:'595984580000',horario:'8:00-9:00',dir:'Avenida Boggiani 7180 - Empresa Profarco',restr:[],obs:''},
-  {id:'Y0048',nombre:'Pablo Jara',tel:'595982403357',horario:'6:00-7:00',dir:'Sgto. José León Gauto, Asunción',restr:[],obs:''},
-  {id:'Y0049',nombre:'Belen',tel:'595994643316',horario:'09:00-10:00',dir:'Quinta María Raquel, Luque, Paraguay',restr:[],obs:''},
-  {id:'Y0050',nombre:'Carmen Baez',tel:'595994356405',horario:'6:00-7:00',dir:'Colon 2225 casi La Habana',restr:[],obs:''},
-  {id:'Y0051',nombre:'Chiara Ardissone',tel:'595981813047',horario:'8:30-09:30',dir:'PRO ARQUITECTOS. Edificio Gloria, piso 4.',restr:[],obs:''},
-  {id:'Y0052',nombre:'Lucia Greno',tel:'595993488925',horario:'6:00-7:00',dir:'Colon 2225 casi La Habana',restr:[],obs:''},
-  {id:'Y0053',nombre:'Veronica Perez',tel:'595994964751',horario:'9:30-10:00',dir:'Av Mariscal Lopez casi Libertad, Fernando de la Mora - Brandlap',restr:[],obs:''},
-  {id:'Y0054',nombre:'Andrea Centurion',tel:'',horario:'9:30-10:00',dir:'Av Mariscal Lopez casi Libertad, Fernando de la Mora - Brandlap',restr:[],obs:''},
-  {id:'Y0055',nombre:'René López',tel:'595992298011',horario:'',dir:'San Salvador 616, Asunción',restr:[],obs:''},
-  {id:'Y0056',nombre:'Pamela Servín',tel:'595972837939',horario:'7:00-7:30',dir:'Bruselas casi Vasconsellos - Edificio Spirit Bruselas',restr:[],obs:''},
-  {id:'Y0057',nombre:'Carmiña Bernal',tel:'595992749773',horario:'7:00-8:00',dir:'23 de Octubre casi Mcal Lopez - Recoleta Business Center',restr:[],obs:'Se puede dejar en recepción'},
-  {id:'Y0058',nombre:'Maria Vazquez',tel:'595974598653',horario:'8:00-9:00',dir:'Avda San Ignacio casi Gral Genes',restr:[],obs:''},
-  {id:'Y0059',nombre:'Graciela Lobera',tel:'595981445680',horario:'6:00-7:00',dir:'Teniente Primero Dr Vicente Oddone, Asuncion',restr:[],obs:''},
-  {id:'Y0060',nombre:'Lwin',tel:'109546816540',horario:'9:00-10:00',dir:'Av Dr Felipe Molas Lopez 342 - Edificio Punto Molas Lopez',restr:[],obs:''},
-  {id:'Y0061',nombre:'Ale Elias',tel:'5950981971224',horario:'07:00-08:00',dir:'Edificio Fortaleza. Boggiani 6006 casi RI 3 Corrales',restr:[],obs:''},
-  {id:'Y0062',nombre:'Sandra Gimenez',tel:'595972670704',horario:'8:00-09:00',dir:'San Juan XXIII 1164, Asunción',restr:[],obs:''},
-  {id:'Y0063',nombre:'Blas Benitez',tel:'5950972110713',horario:'10:00-10:30',dir:'Colegio Gutenberg Asuncion, Av Cacique, Lambare',restr:[],obs:''},
-  {id:'Y0064',nombre:'Simona',tel:'5950972110713',horario:'10:00-10:30',dir:'Colegio Gutenberg Asuncion, Av Cacique, Lambare',restr:[],obs:''},
-  {id:'Y0065',nombre:'Juan Lezcano',tel:'595983435011',horario:'9:00-10:00',dir:'Calle Pilar casi Taruma, El repuestero EAS',restr:[],obs:''},
-  {id:'Y0066',nombre:'Alba Villasanti',tel:'595981840262',horario:'7:30-10:30',dir:'Edificio Toledo',restr:[],obs:''},
-  {id:'Y0068',nombre:'Estela Nuñez',tel:'595971281010',horario:'10:00-10:30',dir:'Soldado desconocido n° 1908 c/Augusto Roa Bastos',restr:[],obs:''},
-  {id:'Y0069',nombre:'Silvia Crespo',tel:'595983184401',horario:'9:00-10:00',dir:'Calle Itapua 822 edificio muhrada dpto 604 Torre B',restr:[],obs:'Dejar en recepción'},
-  {id:'Y0070',nombre:'Jorge Martinez',tel:'595981702812',horario:'8:30-9:30',dir:'Tte Juan A. Rivas esq. Tte Cnel César López',restr:[],obs:''},
-  {id:'Y0071',nombre:'Gladys Riveros Baez',tel:'595991777001',horario:'',dir:'Pastora Cespedes 1586 casi Teresa Lamas Carisimo',restr:[],obs:''},
-  {id:'Y0072',nombre:'Sandra Florentin',tel:'595981317447',horario:'06:00-07:00',dir:'Cnel Cazal casi Ingavi',restr:[],obs:''},
-  {id:'Y0073',nombre:'Gladys Carmen Alcaraz',tel:'595981520455',horario:'09:00-10:00',dir:'Cnel Bogado 268 casi Ruta Mcal Estigarribia - San Lorenzo',restr:[],obs:''},
-  {id:'Y0074',nombre:'Sergio Dávalos',tel:'595992440834',horario:'',dir:'Ruta PY01 casi Pa\'i Perez - Agroveterinaria Central SRL',restr:[],obs:''},
-  {id:'Y0075',nombre:'Marina Gomez',tel:'',horario:'9:00-10:00',dir:'Sudameris Seguros',restr:[],obs:''},
-  {id:'Y0076',nombre:'Leni Pires',tel:'',horario:'9:00-9:15',dir:'Diego Silva y Velazquez esquina Sgto Jose Leon Gauto',restr:[],obs:''},
-  {id:'Y0077',nombre:'Rocio Notario',tel:'',horario:'',dir:'',restr:[],obs:''},
-  {id:'Y0078',nombre:'Mariam Cardozo',tel:'971331569',horario:'',dir:'Edificio Fortaleza Boggiani',restr:[],obs:'Mismo horario de Paloma Ferreira'},
-];
+// Sin datos de ejemplo: la lista vieja de mayo fue la que pisó los datos reales en dic. 2026.
+var DEFAULT_CLIENTES = [];
 
 // ─── SINCRONIZACIÓN EN TIEMPO REAL (Firebase) ────────────────────────────
+// Cada cliente y cada suscripción se guarda como su PROPIO registro en la nube
+// (en vez de un solo archivo gigante con todo junto). Así, si dos dispositivos
+// guardan cosas distintas casi al mismo tiempo, cada uno solo toca sus propios
+// registros y no puede pisar lo que el otro acaba de agregar o cambiar.
 var FIREBASE_DB_URL='https://yutri-control-de-menu-default-rtdb.firebaseio.com';
-var SYNC_PATH='suscripciones_app';
+// Ruta propia: las versiones viejas de la app escriben en 'suscripciones_app' y no pueden tocar esta.
+var SYNC_PATH='suscripciones_app_v2';
+var ESPEJO_PATH='suscripciones_app'; // copia de solo lectura para el optimizador de delivery
+var BACKUP_PATH='suscripciones_app_backups';
+var nubeLista=false;      // no se guarda NADA en la nube hasta haberla leído bien
+var guardando=0;          // guardados en curso o pendientes
+var versionLocal=0;       // sube con cada cambio hecho en este dispositivo
+var subsAlCargar=0;
+function claveFB(id){ return encodeURIComponent(String(id).replace(/[.#$\[\]\/]/g,'_')); }
 var lastSyncTime=0;
 var syncTimeout=null;
 var SYNC_DEVICE_ID=Math.random().toString(36).slice(2,8);
+// Última versión (en JSON) de cada registro que ESTE dispositivo subió con éxito.
+// Sirve para no volver a subir lo que no cambió, y para detectar qué se borró.
+var lastPersistedRecords={clientes:{},suscripciones:{}};
 
 function setSyncStatus(state){
   var el=document.getElementById('sync-status');
@@ -392,31 +330,151 @@ function loadNoRecibe(){
   return {};
 }
 function scheduleSync(){
+  if(!nubeLista) return; // todavía no leímos la nube: no subir nada
+  versionLocal++;
   setSyncStatus('sync');
   clearTimeout(syncTimeout);
-  syncTimeout=setTimeout(subirAFirebase,800);
+  syncTimeout=setTimeout(function(){ syncTimeout=null; subirCambiosGranular(fotoActual()); },800);
 }
-function subirAFirebase(){
-  var payload={
-    clientes:clientes,
-    suscripciones:suscripciones,
-    ventasImportadas:ventasImportadas,
-    mapeoNombres:mapeoNombres,
-    updatedAt:Date.now(),
-    updatedBy:SYNC_DEVICE_ID
+function fotoActual(){
+  return JSON.parse(JSON.stringify({clientes:clientes,suscripciones:suscripciones,ventasImportadas:ventasImportadas,mapeoNombres:mapeoNombres}));
+}
+function putNube(ruta,cuerpo){
+  return fetch(FIREBASE_DB_URL+'/'+ruta+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:cuerpo})
+    .then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r; });
+}
+// Sube SOLO lo que cambió desde la última vez que ESTE dispositivo guardó con éxito,
+// registro por registro (cada cliente y cada suscripción a su propia ruta). Así, si otro
+// dispositivo agregó un cliente que este dispositivo todavía no conoce, este dispositivo
+// jamás toca esa ruta y no puede pisarlo — solo escribe lo que él mismo cambió.
+function subirCambiosGranular(snap){
+  if(!nubeLista) return Promise.resolve();
+  guardando++;
+  var writes=[];
+  ['clientes','suscripciones'].forEach(function(tipo){
+    snap[tipo].forEach(function(x){
+      var json=JSON.stringify(x);
+      if(lastPersistedRecords[tipo][x.id]===json) return;
+      writes.push(putNube(SYNC_PATH+'/'+tipo+'/'+claveFB(x.id),json).then(function(){ lastPersistedRecords[tipo][x.id]=json; }));
+    });
+  });
+  // Los borrados se mandan de forma explícita al tocar "Eliminar", nunca se adivinan.
+  writes.push(putNube(SYNC_PATH+'/meta',JSON.stringify({ventasImportadas:snap.ventasImportadas,mapeoNombres:snap.mapeoNombres,updatedAt:Date.now(),updatedBy:SYNC_DEVICE_ID})));
+  return Promise.all(writes).then(function(){
+    guardando--; setSyncStatus('ok');
+    publicarEspejo(snap); backupUltima(snap);
+  }).catch(function(){
+    guardando--; setSyncStatus('offline');
+    // reintenta solo, sin perder lo cargado
+    if(!syncTimeout) syncTimeout=setTimeout(function(){ syncTimeout=null; subirCambiosGranular(fotoActual()); },5000);
+  });
+}
+function conSello(snap){ return JSON.stringify(Object.assign({},snap,{updatedAt:Date.now(),updatedBy:SYNC_DEVICE_ID})); }
+function publicarEspejo(snap){ putNube(ESPEJO_PATH,conSello(snap)).catch(function(){}); }
+// Convierte lo que venga de Firebase (formato viejo con arrays sueltos, o el formato nuevo
+// con un registro por cliente/suscripción) en arrays simples para usar en la app, sea cual
+// sea el formato en el que esté guardado.
+function normalizarDatosRemotos(data){
+  if(!data) return null;
+  if(Array.isArray(data.clientes)){
+    return {
+      clientes: data.clientes,
+      suscripciones: data.suscripciones||[],
+      ventasImportadas: data.ventasImportadas||[],
+      mapeoNombres: data.mapeoNombres||{},
+      updatedAt: data.updatedAt||0,
+      formatoViejo: true,
+      clavesViejasClientes: [],
+      clavesViejasSuscripciones: []
+    };
+  }
+  // IMPORTANTE: la clave con la que Firebase guarda cada registro (ej: "Y0058") puede NO
+  // coincidir con el ID real del cliente/suscripción si en algún momento se guardó con una
+  // clave "vieja" (ej: por posición en una lista, "0", "1", "2"...). Si el registro YA trae
+  // su propio campo "id" adentro, ese es el que vale — la clave de Firebase nunca lo pisa.
+  // Guardamos esas claves viejas aparte para poder BORRARLAS (no solo ignorarlas) al reparar,
+  // porque si las dejamos ahí, cada carga las vuelve a detectar como desfasaje sin fin.
+  var huboDesfasaje=false;
+  var clavesViejasClientes=[];
+  var clientesArr=Object.keys(data.clientes||{}).map(function(key){
+    var c=Object.assign({},data.clientes[key]);
+    if(!c.id) c.id=key;
+    else if(claveFB(c.id)!==encodeURIComponent(key)){ huboDesfasaje=true; clavesViejasClientes.push(key); }
+    return c;
+  });
+  var clavesViejasSuscripciones=[];
+  var subsRaw=data.suscripciones||{};
+  var subsArr=Object.keys(subsRaw).map(function(key){
+    var s=Object.assign({},subsRaw[key]);
+    if(!s.id) s.id=key;
+    else if(claveFB(s.id)!==encodeURIComponent(key)){ huboDesfasaje=true; clavesViejasSuscripciones.push(key); }
+    return s;
+  });
+  // Si el mismo id real aparece más de una vez (clave vieja + clave nueva del mismo
+  // registro conviviendo), nos quedamos con uno solo para no duplicar clientes/suscripciones.
+  var vistosC={};
+  clientesArr=clientesArr.filter(function(c){ if(vistosC[c.id]) return false; vistosC[c.id]=true; return true; });
+  var vistosS={};
+  subsArr=subsArr.filter(function(s){ if(vistosS[s.id]) return false; vistosS[s.id]=true; return true; });
+  clientesArr.sort(function(a,b){ return (typeof a.orden==='number'?a.orden:9999)-(typeof b.orden==='number'?b.orden:9999); });
+  var meta=data.meta||{};
+  return {
+    clientes: clientesArr,
+    suscripciones: subsArr,
+    ventasImportadas: meta.ventasImportadas||[],
+    mapeoNombres: meta.mapeoNombres||{},
+    updatedAt: meta.updatedAt||0,
+    formatoViejo: huboDesfasaje,
+    clavesViejasClientes: clavesViejasClientes,
+    clavesViejasSuscripciones: clavesViejasSuscripciones
   };
-  fetch(FIREBASE_DB_URL+'/'+SYNC_PATH+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
-    .then(function(r){ if(!r.ok) throw new Error('http '+r.status); setSyncStatus('ok'); })
-    .catch(function(){ setSyncStatus('offline'); });
 }
-function aplicarDatosRemotos(data){
-  clientes=data.clientes||clientes;
-  suscripciones=data.suscripciones||suscripciones;
-  ventasImportadas=data.ventasImportadas||ventasImportadas;
-  mapeoNombres=data.mapeoNombres||mapeoNombres;
+// Migración de una sola vez: si la nube todavía tiene el formato viejo (todo en un array
+// gigante), lo convierte al formato nuevo (un registro por cliente/suscripción) sin perder
+// nada. Después de esto, todos los dispositivos que se conecten ya van a ver el formato nuevo.
+// IMPORTANTE: esto escribe registro por registro (no un solo PUT gigante al nodo padre),
+// a propósito — así funciona igual de bien tanto ahora como después de bloquear, con reglas
+// de seguridad en Firebase, las escrituras completas a "clientes"/"suscripciones" (que es lo
+// que hace el código viejo cuando sobreescribe todo). Reescribir de a un registro por vez es
+// lo que hace posible bloquear esa clase de escritura destructiva sin romper esta migración.
+function migrarAFormatoNuevo(normalizado){
+  lastPersistedRecords={clientes:{},suscripciones:{}};
+  var clientesConOrden=normalizado.clientes.map(function(c,i){
+    var copy=Object.assign({},c);
+    if(typeof copy.orden!=='number') copy.orden=i;
+    return copy;
+  });
+  var snapshot={
+    clientes: clientesConOrden,
+    suscripciones: normalizado.suscripciones,
+    ventasImportadas: normalizado.ventasImportadas,
+    mapeoNombres: normalizado.mapeoNombres
+  };
+  var p1=subirCambiosGranular(snapshot);
+  // Borramos las claves viejas huérfanas (ej: "0","1","2"...) que quedaron de antes de
+  // migrar. Si no las borramos, cada carga vuelve a detectar el mismo desfasaje sin fin.
+  var borrados=[];
+  (normalizado.clavesViejasClientes||[]).forEach(function(key){
+    borrados.push(fetch(FIREBASE_DB_URL+'/'+SYNC_PATH+'/clientes/'+encodeURIComponent(key)+'.json',{method:'DELETE'}));
+  });
+  (normalizado.clavesViejasSuscripciones||[]).forEach(function(key){
+    borrados.push(fetch(FIREBASE_DB_URL+'/'+SYNC_PATH+'/suscripciones/'+encodeURIComponent(key)+'.json',{method:'DELETE'}));
+  });
+  return Promise.all([p1].concat(borrados));
+}
+function aplicarDatosRemotos(normalizado){
+  clientes=normalizado.clientes;
+  suscripciones=normalizado.suscripciones;
+  ventasImportadas=normalizado.ventasImportadas;
+  mapeoNombres=normalizado.mapeoNombres;
   suscripciones.forEach(function(s){ if(!s.pausas) s.pausas=[]; });
   clientes.forEach(function(c){ if(!('notas' in c)) c.notas=''; });
-  lastSyncTime=data.updatedAt||Date.now(); // actualizar marca de tiempo al recibir
+  lastSyncTime=normalizado.updatedAt||Date.now();
+  // Lo que acabamos de recibir es, por definición, lo último que hay guardado: lo tomamos
+  // como la base para futuras comparaciones, así no se vuelve a subir de nuevo sin necesidad.
+  lastPersistedRecords={clientes:{},suscripciones:{}};
+  clientes.forEach(function(c){ lastPersistedRecords.clientes[c.id]=JSON.stringify(c); });
+  suscripciones.forEach(function(s){ lastPersistedRecords.suscripciones[s.id]=JSON.stringify(s); });
   try{
     localStorage.setItem('yutri_suscripciones', JSON.stringify(suscripciones));
     localStorage.setItem('yutri_clientes_susc', JSON.stringify(clientes));
@@ -458,29 +516,230 @@ function autoRecalcularTodas(){
   if(cambiado) persist();
 }
 function cargarDesdeFirebase(inicial){
+  if(guardando||syncTimeout) return; // hay cambios propios sin confirmar: no releer encima
+  var v=versionLocal;
   fetch(FIREBASE_DB_URL+'/'+SYNC_PATH+'.json')
     .then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json(); })
     .then(function(data){
-      if(data){
-        var esMio=data.updatedBy===SYNC_DEVICE_ID;
-        var esNuevo=data.updatedAt && data.updatedAt>lastSyncTime;
-        // Aplicar si: es carga inicial, o hay datos más nuevos de OTRO dispositivo
-        if(inicial || (!esMio && esNuevo)){
-          aplicarDatosRemotos(data);
-          renderMetrics();
-          try{ currentView(); }catch(e){ currentView=render; render(); }
-        }
-      } else if(inicial){
-        subirAFirebase();
+      if(v!==versionLocal||guardando||syncTimeout||(window._pausarPolling&&!inicial)) return; // cambió algo mientras leíamos
+      var n=normalizarDatosRemotos(data);
+      if(!n||!n.clientes.length){
+        // Nube vacía: nunca se sube nada solo. Se avisa y se ofrecen las copias.
+        nubeLista=false;
+        mostrarVelo('No encontramos datos en la nube.','Por seguridad la app no guarda nada hasta que se resuelva. Podés restaurar una copia de seguridad.',true);
+        setSyncStatus('offline');
+        return;
       }
-      setSyncStatus('ok');
+      var primera=!nubeLista;
+      nubeLista=true;
+      if(primera){ subsAlCargar=n.suscripciones.length; backupInicial(n); }
+      aplicarDatosRemotos(n);
+      ocultarVelo();
+      if(primera) publicarEspejo(fotoActual());
+      renderMetrics();
+      try{ currentView(); }catch(e){ currentView=render; render(); }
+      if(n.formatoViejo) migrarAFormatoNuevo(n);
+      if(!syncTimeout) setSyncStatus('ok');
     })
-    .catch(function(){ setSyncStatus('offline'); });
+    .catch(function(){
+      setSyncStatus('offline');
+      if(!nubeLista) mostrarVelo('Sin conexión con la nube.','Reintentando cada 15 segundos. No se puede cargar nada hasta conectar, así no se pisan datos.',false);
+    });
 }
+function mostrarVelo(titulo,texto,conCopias){
+  var v=document.getElementById('velo');
+  if(!v){ v=document.createElement('div'); v.id='velo';
+    v.style.cssText='position:fixed;inset:0;background:rgba(246,246,244,.94);z-index:5000;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center';
+    document.body.appendChild(v); }
+  v.innerHTML='<div style="max-width:420px;line-height:1.5"><div style="font-size:18px;font-weight:700;margin-bottom:6px">'+titulo+'</div><div style="font-size:14px;color:#5F5E5A">'+texto+'</div>'+
+    (conCopias?'<button class="btn btn-green" style="margin-top:14px" onclick="verBackups()">Ver copias de seguridad</button>':'')+'</div>';
+}
+function ocultarVelo(){ var v=document.getElementById('velo'); if(v) v.remove(); }
+
+// ─── COPIAS AUTOMÁTICAS ────────────────────────────────────────────────────
+// Dos por día: "AAAA-MM-DD" (cómo estaba al abrir la app) y "AAAA-MM-DD-ultima" (último guardado).
+function backupInicial(n){
+  var ruta=BACKUP_PATH+'/'+todayISO();
+  var foto=conSello({clientes:n.clientes,suscripciones:n.suscripciones,ventasImportadas:n.ventasImportadas,mapeoNombres:n.mapeoNombres});
+  fetch(FIREBASE_DB_URL+'/'+ruta+'.json?shallow=true').then(function(r){return r.json()})
+    .then(function(ya){ if(ya===null) return putNube(ruta,foto); }).catch(function(){});
+}
+function backupUltima(snap){
+  if(snap.suscripciones.length<subsAlCargar*0.7) return; // faltan demasiadas: no pisar la copia buena
+  putNube(BACKUP_PATH+'/'+todayISO()+'-ultima',conSello(snap)).catch(function(){});
+}
+
+// ─── VISOR DE COPIAS DE SEGURIDAD ──────────────────────────────────────────
+function verBackups(){
+  window._pausarPolling=true; // nadie más lee/escribe mientras esta ventana esté abierta
+  var overlay=document.createElement('div');
+  overlay.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;';
+  function cerrarBackups(){
+    overlay.remove();
+    window._pausarPolling=false;
+    cargarDesdeFirebase(true); // releemos todo apenas cerramos, para reflejar lo que se haya escrito
+  }
+  overlay.onclick=function(e){ if(e.target===overlay) cerrarBackups(); };
+  var box=document.createElement('div');
+  box.style.cssText='background:#fff;border-radius:12px;padding:24px;max-width:640px;width:100%;max-height:85vh;overflow-y:auto;font-family:sans-serif;';
+  box.innerHTML='<h3 style="margin-top:0;">Copias de seguridad</h3><div id="backups-list">Cargando…</div>';
+  overlay.appendChild(box);
+  document.body.appendChild(overlay);
+  fetch(FIREBASE_DB_URL+'/'+BACKUP_PATH+'.json?orderBy=%22$key%22&limitToLast=60')
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      var list=document.getElementById('backups-list');
+      if(!data){ list.textContent='Todavía no hay copias guardadas.'; return; }
+      var fechas=Object.keys(data).sort().reverse();
+      list.innerHTML='<p style="font-size:13px;color:#666;">Se guarda una copia completa por día. Elegí una fecha para buscar un cliente ahí, o restaurar todo a como estaba ese día.</p>';
+      fechas.forEach(function(fecha){
+        var snap=data[fecha];
+        var nClientes=(snap.clientes||[]).length;
+        var nSubs=(snap.suscripciones||[]).length;
+        var row=document.createElement('div');
+        row.style.cssText='display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #eee;';
+        row.innerHTML='<div><b>'+fecha+'</b><div style="font-size:12px;color:#888;">'+nClientes+' clientes · '+nSubs+' suscripciones</div></div>'+
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;">'+
+          '<button class="btn btn-sm" data-buscar="'+fecha+'">🔎 Buscar cliente</button>'+
+          '<button class="btn btn-sm" data-reparar="'+fecha+'" style="color:#1D9E75;border-color:#9EDFC4;">🔧 Reparar IDs con esta copia</button>'+
+          '<button class="btn btn-sm" data-restaurar="'+fecha+'" style="color:#A32D2D;border-color:#F09595;">↺ Restaurar todo</button>'+
+          '</div>';
+        list.appendChild(row);
+      });
+      list.querySelectorAll('[data-buscar]').forEach(function(btn){
+        btn.onclick=function(){
+          var fecha=btn.getAttribute('data-buscar');
+          var nombre=prompt('¿Qué nombre buscás en la copia del '+fecha+'?');
+          if(!nombre) return;
+          var snap=data[fecha];
+          var encontrados=(snap.clientes||[]).filter(function(c){return norm(c.nombre).indexOf(norm(nombre))>=0;});
+          if(encontrados.length===0){ alert('No se encontró a "'+nombre+'" en la copia del '+fecha+'.'); return; }
+          var subsDeEsos=(snap.suscripciones||[]).filter(function(s){return encontrados.some(function(c){return c.id===s.cid});});
+          var detalle=encontrados.map(function(c){
+            var subs=subsDeEsos.filter(function(s){return s.cid===c.id});
+            var subsTxt=subs.map(function(s){return '  Plan '+s.plan+', del '+s.inicio+' al '+s.fin;}).join('\n');
+            return c.nombre+' ('+c.id+', tel: '+(c.tel||'-')+')\n'+subsTxt;
+          }).join('\n\n');
+          alert('Encontrado en la copia del '+fecha+':\n\n'+detalle);
+        };
+      });
+      // Repara los IDs de los clientes ACTUALES (sin perder ediciones recientes) usando esta
+      // copia como referencia. IMPORTANTE: escribe TODO lo corregido y espera a que confirme
+      // antes de borrar las claves viejas — nunca deja un momento a medio camino donde algo
+      // más podría leer datos incompletos.
+      list.querySelectorAll('[data-reparar]').forEach(function(btn){
+        btn.onclick=function(){
+          var fecha=btn.getAttribute('data-reparar');
+          var snap=data[fecha];
+          var porTel={}, porNombre={};
+          (snap.clientes||[]).forEach(function(c){
+            if(c.tel) porTel[c.tel]=c.id;
+            if(c.nombre) porNombre[norm(c.nombre)]=c.id;
+          });
+          var reparados=0, sinMatch=[];
+          var idsViejosABorrar=[];
+          var clientesNuevos=clientes.map(function(cActual){
+            var idCorrecto=(cActual.tel && porTel[cActual.tel]) || (cActual.nombre && porNombre[norm(cActual.nombre)]);
+            if(idCorrecto && idCorrecto!==cActual.id){
+              idsViejosABorrar.push(cActual.id);
+              reparados++;
+              return Object.assign({},cActual,{id:idCorrecto});
+            }
+            if(!idCorrecto) sinMatch.push(cActual.nombre);
+            return cActual;
+          });
+          var msg='Se van a corregir '+reparados+' clientes usando la copia del '+fecha+' como referencia (por teléfono o nombre). ';
+          if(sinMatch.length) msg+=sinMatch.length+' no se pudieron emparejar y van a quedar igual: '+sinMatch.slice(0,6).join(', ')+(sinMatch.length>6?'…':'')+'. ';
+          msg+='\n\n¿Continuar?';
+          if(!confirm(msg)) return;
+          box.innerHTML='<h3 style="margin-top:0;">Reparando…</h3><p style="font-size:13px;color:#666;">No cierres esta ventana todavía.</p>';
+          // Paso 1: escribimos TODOS los clientes corregidos y esperamos a que confirme cada uno.
+          var escrituras=clientesNuevos.map(function(c){
+            return putNube(SYNC_PATH+'/clientes/'+claveFB(c.id),JSON.stringify(c));
+          });
+          Promise.all(escrituras).then(function(){
+            // Paso 2: recién ahora, con lo nuevo ya confirmado, borramos las claves viejas.
+            var borrados=idsViejosABorrar.map(function(idViejo){
+              return fetch(FIREBASE_DB_URL+'/'+SYNC_PATH+'/clientes/'+claveFB(idViejo)+'.json',{method:'DELETE'});
+            });
+            return Promise.all(borrados);
+          }).then(function(){
+            // Paso 3: actualizamos la memoria local recién al final, todo junto.
+            clientes=clientesNuevos;
+            lastPersistedRecords.clientes={};
+            clientes.forEach(function(c){ lastPersistedRecords.clientes[c.id]=JSON.stringify(c); });
+            try{ localStorage.setItem('yutri_clientes_susc', JSON.stringify(clientes)); }catch(e){}
+            cerrarBackups();
+            render();
+            alert('Listo. Se corrigieron '+reparados+' clientes'+(sinMatch.length?(' ('+sinMatch.length+' sin emparejar)'):'')+'.');
+          }).catch(function(){
+            alert('Hubo un error de conexión reparando. Probá de nuevo — no se perdió nada, no llegamos a cambiar la memoria local todavía.');
+            cerrarBackups();
+          });
+        };
+      });
+      list.querySelectorAll('[data-restaurar]').forEach(function(btn){
+        btn.onclick=function(){
+          var fecha=btn.getAttribute('data-restaurar');
+          if(!confirm('¿Restaurar TODO a como estaba el '+fecha+'? Esto va a reemplazar los clientes y suscripciones actuales por los de esa copia, y se sube a la nube. Esta acción no se puede deshacer.')) return;
+          var snap=data[fecha];
+          var clientesR=snap.clientes||[];
+          var subsR=snap.suscripciones||[];
+          box.innerHTML='<h3 style="margin-top:0;">Restaurando…</h3><p style="font-size:13px;color:#666;">No cierres esta ventana todavía.</p>';
+          var idsClientesViejos=Object.keys(lastPersistedRecords.clientes||{});
+          var idsSubsViejos=Object.keys(lastPersistedRecords.suscripciones||{});
+          var escrituras=clientesR.map(function(c){
+            return putNube(SYNC_PATH+'/clientes/'+claveFB(c.id),JSON.stringify(c));
+          }).concat(subsR.map(function(s){
+            return putNube(SYNC_PATH+'/suscripciones/'+claveFB(s.id),JSON.stringify(s));
+          }));
+          Promise.all(escrituras).then(function(){
+            var idsClientesNuevos={}; clientesR.forEach(function(c){ idsClientesNuevos[c.id]=true; });
+            var idsSubsNuevos={}; subsR.forEach(function(s){ idsSubsNuevos[s.id]=true; });
+            var borrados=[];
+            idsClientesViejos.forEach(function(id){ if(!idsClientesNuevos[id]) borrados.push(fetch(FIREBASE_DB_URL+'/'+SYNC_PATH+'/clientes/'+claveFB(id)+'.json',{method:'DELETE'})); });
+            idsSubsViejos.forEach(function(id){ if(!idsSubsNuevos[id]) borrados.push(fetch(FIREBASE_DB_URL+'/'+SYNC_PATH+'/suscripciones/'+claveFB(id)+'.json',{method:'DELETE'})); });
+            return Promise.all(borrados);
+          }).then(function(){
+            clientes=clientesR;
+            suscripciones=subsR;
+            ventasImportadas=snap.ventasImportadas||ventasImportadas;
+            mapeoNombres=snap.mapeoNombres||mapeoNombres;
+            lastPersistedRecords={clientes:{},suscripciones:{}};
+            clientes.forEach(function(c){ lastPersistedRecords.clientes[c.id]=JSON.stringify(c); });
+            suscripciones.forEach(function(s){ lastPersistedRecords.suscripciones[s.id]=JSON.stringify(s); });
+            try{
+              localStorage.setItem('yutri_clientes_susc', JSON.stringify(clientes));
+              localStorage.setItem('yutri_suscripciones', JSON.stringify(suscripciones));
+            }catch(e){}
+            nubeLista=true; subsAlCargar=suscripciones.length; versionLocal++;
+            putNube(SYNC_PATH+'/meta',JSON.stringify({ventasImportadas:ventasImportadas,mapeoNombres:mapeoNombres,updatedAt:Date.now(),updatedBy:SYNC_DEVICE_ID})).catch(function(){});
+            publicarEspejo(fotoActual());
+            ocultarVelo();
+            cerrarBackups();
+            render();
+            alert('Restaurado a la copia del '+fecha+'.');
+          }).catch(function(){
+            alert('Hubo un error de conexión restaurando. Probá de nuevo.');
+            cerrarBackups();
+          });
+        };
+      });
+    })
+    .catch(function(){ document.getElementById('backups-list').textContent='No se pudieron cargar las copias de seguridad.'; });
+}
+
+// Freno de emergencia: mientras esto sea true, el sondeo automático de cada 15s NO corre.
+// Lo usan las operaciones delicadas (copias de seguridad, reparaciones, restauraciones) para
+// que nada lea los datos a mitad de una escritura y los guarde así, a medio terminar.
+window._pausarPolling=false;
+
 function iniciarSincronizacion(){
   setSyncStatus('loading');
+  mostrarVelo('Cargando tus datos…','',false);
   cargarDesdeFirebase(true);
   setInterval(function(){
+    if(window._pausarPolling) return;
     if(document.getElementById('overlay')&&document.getElementById('overlay').classList.contains('open')) return;
     cargarDesdeFirebase(false);
   },15000);
@@ -511,36 +770,7 @@ var HISTORIAL_PAGOS = HIST_PAGOS_DATA;
 
 function xlD(n){var b=new Date(Date.UTC(1899,11,30));b.setUTCDate(b.getUTCDate()+Math.round(n));return b.toISOString().slice(0,10)}
 
-var suscripciones = loadSubs() || [
-  {id:'s1',cid:'Y0040',plan:'MENSUAL 1500',inicio:xlD(46148),fin:xlD(46175),total:20,entregadas:3,obs:'RECIBE DE VUELTA EN SU OFICINA DESDE EL VIERNES 06/03',pausas:[]},
-  {id:'s2',cid:'Y0012',plan:'MENSUAL 1500',inicio:xlD(46148),fin:xlD(46175),total:20,entregadas:3,obs:'',pausas:[]},
-  {id:'s3',cid:'Y0013',plan:'MENSUAL 1500',inicio:xlD(46146),fin:xlD(46171),total:20,entregadas:5,obs:'SE LES DEBE COMIDA DEL VIERNES 8/5',pausas:[]},
-  {id:'s4',cid:'Y0013/2',plan:'MENSUAL 1500',inicio:xlD(46146),fin:xlD(46171),total:20,entregadas:5,obs:'SE LES DEBE COMIDA DEL VIERNES 8/5',pausas:[]},
-  {id:'s5',cid:'Y0017',plan:'MENSUAL 1500',inicio:xlD(46146),fin:xlD(46171),total:20,entregadas:5,obs:'',pausas:[]},
-  {id:'s6',cid:'Y0038',plan:'MENSUAL 1500',inicio:xlD(46146),fin:xlD(46171),total:20,entregadas:5,obs:'NO RECIBIO COMIDA DEL 8/5',pausas:[]},
-  {id:'s7',cid:'Y0078',plan:'MENSUAL 1500',inicio:xlD(46146),fin:xlD(46150),total:20,entregadas:5,obs:'',pausas:[]},
-  {id:'s8',cid:'Y0006',plan:'MENSUAL 1500',inicio:xlD(46141),fin:xlD(46168),total:20,entregadas:8,obs:'',pausas:[]},
-  {id:'s9',cid:'Y0023',plan:'MENSUAL 1500',inicio:xlD(46141),fin:xlD(46168),total:20,entregadas:8,obs:'',pausas:[]},
-  {id:'s10',cid:'Y0075',plan:'MENSUAL 1500',inicio:xlD(46139),fin:xlD(46164),total:20,entregadas:10,obs:'',pausas:[]},
-  {id:'s11',cid:'Y0022',plan:'PERSONALIZADO MENSUAL 1500',inicio:xlD(46139),fin:xlD(46164),total:20,entregadas:10,obs:'RECIBE SOLO A PARTIR DE LAS 8AM',pausas:[]},
-  {id:'s12',cid:'Y0005',plan:'MENSUAL 1500',inicio:xlD(46132),fin:xlD(46157),total:20,entregadas:15,obs:'',pausas:[]},
-  {id:'s13',cid:'Y0026',plan:'MENSUAL 1500',inicio:xlD(46126),fin:xlD(46153),total:20,entregadas:19,obs:'',pausas:[]},
-  {id:'s14',cid:'Y0027',plan:'MENSUAL 2000',inicio:xlD(46126),fin:xlD(46153),total:20,entregadas:19,obs:'',pausas:[]},
-  {id:'s15',cid:'Y0077',plan:'SEMANAL 1500',inicio:xlD(46148),fin:xlD(46154),total:5,entregadas:3,obs:'SOLO ALMUERZO Y CENA',pausas:[]},
-  {id:'s16',cid:'Y0062',plan:'PRUEBA 1500',inicio:xlD(46150),fin:xlD(46151),total:4,entregadas:1,obs:'COMIDA SABADO',pausas:[]},
-  {id:'s17',cid:'Y0045',plan:'SEMANAL 1500',inicio:xlD(46139),fin:xlD(46143),total:5,entregadas:5,obs:'INCLUYE COMIDA DEL SABADO',pausas:[]},
-  {id:'s18',cid:'Y0074',plan:'SEMANAL 1500',inicio:xlD(46139),fin:xlD(46143),total:5,entregadas:5,obs:'INCLUYE COMIDA DEL SABADO',pausas:[]},
-  {id:'s19',cid:'Y0057',plan:'SEMANAL 1500',inicio:xlD(46139),fin:xlD(46143),total:5,entregadas:5,obs:'ACTIVA HASTA EL DIA JUEVES 7/5/26',pausas:[]},
-  {id:'s20',cid:'Y0010',plan:'PERSONALIZADO MENSUAL 1500',inicio:xlD(46119),fin:xlD(46146),total:20,entregadas:20,obs:'',pausas:[]},
-  {id:'s21',cid:'Y0069',plan:'MENSUAL 1500',inicio:xlD(46118),fin:xlD(46143),total:20,entregadas:20,obs:'',pausas:[]},
-  {id:'s22',cid:'Y0024',plan:'MENSUAL 1500',inicio:xlD(46118),fin:xlD(46143),total:20,entregadas:20,obs:'',pausas:[]},
-  {id:'s23',cid:'Y0049',plan:'SEMANAL 1500',inicio:xlD(46136),fin:xlD(46142),total:5,entregadas:5,obs:'',pausas:[]},
-  {id:'s24',cid:'Y0073',plan:'PRUEBA 1500',inicio:xlD(46122),fin:xlD(46125),total:2,entregadas:2,obs:'',pausas:[]},
-  {id:'s25',cid:'Y0025',plan:'MENSUAL 1500',inicio:xlD(46085),fin:xlD(46112),total:20,entregadas:20,obs:'',pausas:[]},
-  {id:'s26',cid:'Y0019',plan:'MENSUAL 1500',inicio:xlD(46083),fin:xlD(46108),total:20,entregadas:20,obs:'RECIBE MÁXIMO HASTA LAS 8AM',pausas:[]},
-  {id:'s27',cid:'Y0061',plan:'MENSUAL 1500',inicio:xlD(46085),fin:xlD(46112),total:20,entregadas:20,obs:'',pausas:[]},
-  {id:'s28',cid:'Y0009',plan:'MENSUAL 1500',inicio:xlD(46055),fin:xlD(46098),total:20,entregadas:20,obs:'',pausas:[]},
-];
+var suscripciones = loadSubs() || [];
 
 
 function entregadasEf(s){ return Math.max(0,(s.entregadas||0)); }
@@ -1335,7 +1565,8 @@ function limpiarVentasImportadas(){
   persist();
   renderSeguimiento();
 }
-function todayISO(){ return new Date().toISOString().slice(0,10); }
+// Fecha local (antes usaba la hora de Londres y a la noche ya contaba el día siguiente)
+function todayISO(){ var d=new Date(); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
 function sum(arr,key){ return arr.reduce(function(a,b){return a+(parseFloat(b[key])||0)},0); }
 
 // ─── CLIENTES ACTIVOS / VENCIDOS ─────────────────────────────────────────
@@ -1460,6 +1691,17 @@ function renderClientesLista(mode){
   h+='</tbody></table>';
   document.getElementById('content').innerHTML=h;
 }
+function reordenarClientes(){
+  // Después de reordenar el array en memoria, renumeramos el campo "orden" de cada cliente
+  // para que ese orden quede guardado por cliente (no depende de la posición en un array
+  // grande que ya no se guarda entero).
+  clientes.forEach(function(c,i){ c.orden=i; });
+}
+function siguienteOrden(){
+  var max=-1;
+  clientes.forEach(function(c){ if(typeof c.orden==='number' && c.orden>max) max=c.orden; });
+  return max+1;
+}
 function moveCliente(cid,dir){
   var idx=clientes.findIndex(function(c){return c.id===cid});
   if(idx<0)return;
@@ -1468,6 +1710,7 @@ function moveCliente(cid,dir){
   var tmp=clientes[idx];
   clientes[idx]=clientes[newIdx];
   clientes[newIdx]=tmp;
+  reordenarClientes();
   persist();
   render();
 }
@@ -1480,6 +1723,7 @@ function dropOnCliente(ev,targetCid){
   var toIdx=clientes.findIndex(function(c){return c.id===targetCid});
   clientes.splice(toIdx+1,0,item);
   dragCid=null;
+  reordenarClientes();
   persist();
   render();
 }
@@ -1495,6 +1739,14 @@ function delCliente(cid){
   clientes=clientes.filter(function(x){return x.id!==cid});
   suscripciones=suscripciones.filter(function(s){return s.cid!==cid});
   persist();
+  // Borrado explícito e inmediato en la nube (no se "adivina" comparando snapshots, así
+  // nunca se puede confundir con un registro que otro dispositivo acaba de agregar).
+  fetch(FIREBASE_DB_URL+'/'+SYNC_PATH+'/clientes/'+claveFB(cid)+'.json',{method:'DELETE'});
+  delete lastPersistedRecords.clientes[cid];
+  subs.forEach(function(s){
+    fetch(FIREBASE_DB_URL+'/'+SYNC_PATH+'/suscripciones/'+claveFB(s.id)+'.json',{method:'DELETE'});
+    delete lastPersistedRecords.suscripciones[s.id];
+  });
   render();
 }
 
@@ -1563,7 +1815,15 @@ function computeEntregadas(){
   if(!ini||!plan) return null;
   var total=calcViandas(plan);
   var hoy=todayISO();
-  var entregadas=weekdaysBetween(ini,hoy);
+  // Si estamos editando una suscripción que ya existe, hay que restar los días que el
+  // cliente NO recibió (pausas) que ya pasaron — si no, este botón cuenta días de más y
+  // puede marcar el plan como terminado antes de tiempo, aunque falten días por entregar.
+  var pausasHastaHoy=0;
+  if(editId){
+    var s=suscripciones.find(function(x){return x.id===editId});
+    if(s && s.pausas) pausasHastaHoy=s.pausas.filter(function(p){return p<=hoy;}).length;
+  }
+  var entregadas=weekdaysBetween(ini,hoy)-pausasHastaHoy;
   if(entregadas<0) entregadas=0;
   if(entregadas>total) entregadas=total;
   return entregadas;
@@ -1626,7 +1886,7 @@ function renovar(sid){
   document.getElementById('m-cli').value=s.cid;
   document.getElementById('nuevo-fields').style.display='none';
   document.getElementById('m-plan').value=s.plan;
-  document.getElementById('m-inicio').value=new Date().toISOString().slice(0,10);
+  document.getElementById('m-inicio').value=todayISO();
   document.getElementById('m-entregadas').value=0;
   document.getElementById('m-obs').value='';
   document.getElementById('m-fin-note').textContent='';
@@ -1675,12 +1935,12 @@ function guardar(){
         cid=existente.id;
       } else {
         var newId=generarNuevoId();
-        clientes.push({id:newId,nombre:nombre,tel:document.getElementById('m-tel').value,horario:document.getElementById('m-horario').value,dir:document.getElementById('m-dir').value,ubicacion:document.getElementById('m-ubicacion')?document.getElementById('m-ubicacion').value:'',restr:tmpR.slice(),obs:'',notas:''});
+        clientes.push({id:newId,nombre:nombre,tel:document.getElementById('m-tel').value,horario:document.getElementById('m-horario').value,dir:document.getElementById('m-dir').value,ubicacion:document.getElementById('m-ubicacion')?document.getElementById('m-ubicacion').value:'',restr:tmpR.slice(),obs:'',notas:'',orden:siguienteOrden()});
         cid=newId;
       }
     } else {
       var newId2=generarNuevoId();
-      clientes.push({id:newId2,nombre:nombre,tel:document.getElementById('m-tel').value,horario:document.getElementById('m-horario').value,dir:document.getElementById('m-dir').value,ubicacion:document.getElementById('m-ubicacion')?document.getElementById('m-ubicacion').value:'',restr:tmpR.slice(),obs:'',notas:''});
+      clientes.push({id:newId2,nombre:nombre,tel:document.getElementById('m-tel').value,horario:document.getElementById('m-horario').value,dir:document.getElementById('m-dir').value,ubicacion:document.getElementById('m-ubicacion')?document.getElementById('m-ubicacion').value:'',restr:tmpR.slice(),obs:'',notas:'',orden:siguienteOrden()});
       cid=newId2;
     }
     newSubId=uid();
@@ -1723,7 +1983,6 @@ function exportCSV(){
 }
 
 document.getElementById('overlay').addEventListener('click',function(e){if(e.target===this)cerrarModal()});
-autoRecalcularTodas(); // recalcula ya mismo con lo que haya en el navegador (antes incluso de que responda Firebase)
 render();
 iniciarSincronizacion();
 </script>
