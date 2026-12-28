@@ -370,7 +370,13 @@ function subirCambiosGranular(snap){
   });
 }
 function conSello(snap){ return JSON.stringify(Object.assign({},snap,{updatedAt:Date.now(),updatedBy:SYNC_DEVICE_ID})); }
-function publicarEspejo(snap){ putNube(ESPEJO_PATH,conSello(snap)).catch(function(){}); }
+// El optimizador de delivery no conoce la fecha extendida: le mandamos la fecha final ya calculada.
+function publicarEspejo(snap){
+  var subs=snap.suscripciones.map(function(s){
+    return Object.assign({},s,{fin:finEfectivo(s),pausas:[],entregadas:clienteActivo(s)?Math.min(s.entregadas||0,s.total-1):s.total});
+  });
+  putNube(ESPEJO_PATH,conSello(Object.assign({},snap,{suscripciones:subs}))).catch(function(){});
+}
 // Convierte lo que venga de Firebase (formato viejo con arrays sueltos, o el formato nuevo
 // con un registro por cliente/suscripción) en arrays simples para usar en la app, sea cual
 // sea el formato en el que esté guardado.
@@ -494,7 +500,11 @@ function computeEntregadasAuto(s){
   if(limite<s.inicio) return 0;
   var d=new Date(limite+'T00:00:00'); d.setDate(d.getDate()+1);
   var brutas=weekdaysBetween(s.inicio,d.toISOString().slice(0,10));
-  var pausas=(s.pausas||[]).length;
+  // solo descuentan los días no recibidos que ya pasaron y caen de lunes a viernes
+  var pausas=(s.pausas||[]).filter(function(p){
+    var dow=new Date(p+'T00:00:00').getDay();
+    return p>=s.inicio && p<=limite && dow>=1 && dow<=5;
+  }).length;
   var netas=brutas-pausas;
   if(netas<0) netas=0;
   if(netas>s.total) netas=s.total;
@@ -509,12 +519,15 @@ function autoRecalcularTodas(){
   var cambiado=false;
   suscripciones.forEach(function(s){
     if(s.autoEntregas===false) return; // modo manual, no tocar
-    if(estado(s)==='Finalizada' && (s.entregadas||0)>=s.total) return; // ya terminó y ya está al tope
+    // Ya terminó de verdad (la fecha final CON días no recibidos ya pasó): no tocar el historial.
+    if((s.entregadas||0)>=s.total && finEfectivo(s)<todayISO()) return;
     var val=computeEntregadasAuto(s);
     if(val!==(s.entregadas||0)){ s.entregadas=val; cambiado=true; }
   });
   if(cambiado) persist();
 }
+// Recalcula una suscripción apenas se le cambia algo (días no recibidos, fechas, plan).
+function recalcularSub(s){ if(s && s.autoEntregas!==false) s.entregadas=computeEntregadasAuto(s); }
 function cargarDesdeFirebase(inicial){
   if(guardando||syncTimeout) return; // hay cambios propios sin confirmar: no releer encima
   var v=versionLocal;
@@ -774,7 +787,12 @@ var suscripciones = loadSubs() || [];
 
 
 function entregadasEf(s){ return Math.max(0,(s.entregadas||0)); }
-function estado(s){return entregadasEf(s)>=s.total?'Finalizada':'Activa'}
+function estado(s){
+  if(entregadasEf(s)<s.total) return 'Activa';
+  // El último día de entrega el cliente todavía recibe: sigue activo hasta que pase la fecha final.
+  if(s.autoEntregas!==false && finEfectivo(s)>=todayISO()) return 'Activa';
+  return 'Finalizada';
+}
 function diasR(fin){var h=new Date();h.setHours(0,0,0,0);return Math.round((new Date(fin)-h)/864e5)}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,5)}
 function addDias(dateStr,n){var d=new Date(dateStr+'T00:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)}
@@ -832,9 +850,11 @@ function toggleNoRecibe(cid){
 function addPausaSilent(s,fecha){
   if(!s.pausas) s.pausas=[];
   if(!s.pausas.includes(fecha)) s.pausas.push(fecha);
+  recalcularSub(s);
 }
 function removePausaSilent(s,fecha){
   s.pausas=(s.pausas||[]).filter(function(p){return p!==fecha});
+  recalcularSub(s);
 }
 function updateNotaCliente(cid,val){
   var c=getC(cid);
@@ -1158,12 +1178,14 @@ function addPausa(sid){
   if(!s.pausas) s.pausas=[];
   if(s.pausas.includes(fecha)){alert('Esa fecha ya está marcada.');return}
   s.pausas.push(fecha);
+  recalcularSub(s);
   persist();verDetalle(sid);
 }
 function removePausa(sid,fecha){
   var s=suscripciones.find(function(x){return x.id===sid});
   if(!s)return;
   s.pausas=(s.pausas||[]).filter(function(p){return p!==fecha});
+  recalcularSub(s);
   persist();verDetalle(sid);
 }
 
@@ -1956,6 +1978,7 @@ function guardar(){
     newSubId=uid();
     suscripciones.unshift({id:newSubId,cid:cid,plan:plan,inicio:inicio,fin:fin,total:calcViandas(plan),entregadas:entregadas,obs:obs,pausas:[],tiempos:getTiemposModal(plan)});
   }
+  recalcularSub(suscripciones.find(function(x){return x.id===newSubId}));
   cerrarModal();persist();
   if(isNew&&newSubId){
     // limpiar filtros/búsqueda para que la nueva suscripción sea visible, y mostrarla directamente
